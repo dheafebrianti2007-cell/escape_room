@@ -9,7 +9,7 @@ Parent* headParent = nullptr;
 Child* headChild = nullptr;
 Relation* headRelation = nullptr;
 
-// OPERASI LIST PARENT (ROOM) - PIC: Az-zahra
+// OPERASI LIST PARENT (ROOM) 
 
 void createListParent() {
     headParent = nullptr;
@@ -54,134 +54,6 @@ void insertParent() {
 
     cout << "\nData Room berhasil ditambahkan!\n";
 }
-
-// g. Find Data Parent (berdasarkan ID atau Nama Room)
-Parent* findParent(const string& key) {
-    Parent* bantu = headParent;
-    while (bantu != nullptr) {
-        if (bantu->idRoom == key || bantu->namaRoom == key) {
-            return bantu;
-        }
-        bantu = bantu->next;
-    }
-    return nullptr;
-}
-
-// j. Show All Data Parent
-void showAllParent() {
-    Parent* bantu = headParent;
-
-    cout << "\n========== DAFTAR ROOM ==========\n";
-    if (bantu == nullptr) {
-        cout << "Belum ada data Room.\n";
-        return;
-    }
-
-    while (bantu != nullptr) {
-        cout << "\nID Room       : " << bantu->idRoom;
-        cout << "\nNama Room     : " << bantu->namaRoom;
-        cout << "\nTema          : " << bantu->tema;
-        cout << "\nBatas Waktu   : " << bantu->batasWaktu << " menit\n";
-        cout << "--------------------------------\n";
-        bantu = bantu->next;
-    }
-}
-
-// d. Delete Data Room beserta seluruh relasinya
-void deleteParent() {
-    string idRoom;
-    cout << "\n=== HAPUS DATA ROOM ===\n";
-    cout << "Masukkan ID Room yang akan dihapus: ";
-    cin >> idRoom;
-
-    Parent* curr = headParent;
-    Parent* prev = nullptr;
-
-    while (curr != nullptr && curr->idRoom != idRoom) {
-        prev = curr;
-        curr = curr->next;
-    }
-
-    if (curr == nullptr) {
-        cout << "Room dengan ID " << idRoom << " tidak ditemukan.\n";
-        return;
-    }
-
-    // Hapus semua relasi yang terhubung dengan Room ini
-    Relation* relCurr = headRelation;
-    Relation* relPrev = nullptr;
-    while (relCurr != nullptr) {
-        if (relCurr->room == curr) {
-            Relation* hapusRel = relCurr;
-            if (relPrev == nullptr) {
-                headRelation = relCurr->next;
-                relCurr = headRelation;
-            } else {
-                relPrev->next = relCurr->next;
-                relCurr = relPrev->next;
-            }
-            delete hapusRel;
-        } else {
-            relPrev = relCurr;
-            relCurr = relCurr->next;
-        }
-    }
-
-    // Hapus node Room dari List Parent
-    if (prev == nullptr) {
-        headParent = curr->next;
-    } else {
-        prev->next = curr->next;
-    }
-    delete curr;
-
-    cout << "Data Room beserta seluruh relasinya berhasil dihapus!\n";
-}
-
-// l. Show Child dari Parent Tertentu
-void showChildFromParent() {
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    string key;
-    cout << "\n=== TAMPILKAN PUZZLE PADA ROOM TERTENTU ===\n";
-    cout << "Masukkan ID atau Nama Room: ";
-    getline(cin, key);
-
-    Parent* target = findParent(key);
-    if (target == nullptr) {
-        cout << "Room tidak ditemukan.\n";
-        return;
-    }
-
-    cout << "\nRoom: " << target->namaRoom << " (" << target->idRoom << ")\n";
-    cout << "Daftar Puzzle:\n";
-
-    Relation* rel = headRelation;
-    bool ada = false;
-    while (rel != nullptr) {
-        if (rel->room == target) {
-            ada = true;
-            cout << " - [" << rel->puzzle->idPuzzle << "] " << rel->puzzle->namaPuzzle
-                 << " (" << rel->puzzle->jenisPuzzle << ", Kesulitan: " << rel->puzzle->tingkatKesulitan << "/5)\n";
-            cout << "   Urutan: " << rel->urutanPuzzle
-                 << " | Estimasi: " << rel->estimasiWaktu << " menit"
-                 << " | Petunjuk: " << rel->petunjuk << "\n";
-        }
-        rel = rel->next;
-    }
-
-    if (!ada) {
-        cout << " (Belum ada Puzzle yang terhubung dengan Room ini)\n";
-    }
-}
-
-// ==========================================
-// OPERASI LIST CHILD (PUZZLE) - PIC: Dhea
-// ==========================================
-
-void createListChild() {
-    headChild = nullptr;
-}
-
 // b. Insert Data Puzzle (Child)
 void insertChild() {
     Child* baru = new Child;
@@ -221,144 +93,6 @@ void insertChild() {
 
     cout << "\nData Puzzle berhasil ditambahkan!\n";
 }
-
-// h. Find Data Child (berdasarkan ID atau Nama Puzzle)
-Child* findChild(const string& key) {
-    Child* bantu = headChild;
-    while (bantu != nullptr) {
-        if (bantu->idPuzzle == key || bantu->namaPuzzle == key) {
-            return bantu;
-        }
-        bantu = bantu->next;
-    }
-    return nullptr;
-}
-
-// k. Show All Data Child
-void showAllChild() {
-    Child* bantu = headChild;
-
-    cout << "\n========== DAFTAR PUZZLE ==========\n";
-    if (bantu == nullptr) {
-        cout << "Belum ada data Puzzle.\n";
-        return;
-    }
-
-    while (bantu != nullptr) {
-        cout << "\nID Puzzle         : " << bantu->idPuzzle;
-        cout << "\nNama Puzzle       : " << bantu->namaPuzzle;
-        cout << "\nJenis Puzzle      : " << bantu->jenisPuzzle;
-        cout << "\nTingkat Kesulitan : " << bantu->tingkatKesulitan << "/5\n";
-        cout << "-----------------------------------\n";
-        bantu = bantu->next;
-    }
-}
-
-// e. Delete Data Puzzle beserta seluruh relasinya
-void deleteChild() {
-    string idPuzzle;
-    cout << "\n=== HAPUS DATA PUZZLE ===\n";
-    cout << "Masukkan ID Puzzle yang akan dihapus: ";
-    cin >> idPuzzle;
-
-    Child* curr = headChild;
-    Child* prev = nullptr;
-
-    while (curr != nullptr && curr->idPuzzle != idPuzzle) {
-        prev = curr;
-        curr = curr->next;
-    }
-
-    if (curr == nullptr) {
-        cout << "Puzzle dengan ID " << idPuzzle << " tidak ditemukan.\n";
-        return;
-    }
-
-    // Hapus semua relasi yang terhubung dengan Puzzle ini
-    Relation* relCurr = headRelation;
-    Relation* relPrev = nullptr;
-    while (relCurr != nullptr) {
-        if (relCurr->puzzle == curr) {
-            Relation* hapusRel = relCurr;
-            if (relPrev == nullptr) {
-                headRelation = relCurr->next;
-                relCurr = headRelation;
-            } else {
-                relPrev->next = relCurr->next;
-                relCurr = relPrev->next;
-            }
-            delete hapusRel;
-        } else {
-            relPrev = relCurr;
-            relCurr = relCurr->next;
-        }
-    }
-
-    // Hapus node Puzzle dari List Child
-    if (prev == nullptr) {
-        headChild = curr->next;
-    } else {
-        prev->next = curr->next;
-    }
-    delete curr;
-
-    cout << "Data Puzzle beserta seluruh relasinya berhasil dihapus!\n";
-}
-
-// m. Show Parent dari Child Tertentu
-void showParentFromChild() {
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    string key;
-    cout << "\n=== TAMPILKAN ROOM YANG MENGGUNAKAN PUZZLE TERTENTU ===\n";
-    cout << "Masukkan ID atau Nama Puzzle: ";
-    getline(cin, key);
-
-    Child* target = findChild(key);
-    if (target == nullptr) {
-        cout << "Puzzle tidak ditemukan.\n";
-        return;
-    }
-
-    cout << "\nPuzzle: " << target->namaPuzzle << " (" << target->idPuzzle << ")\n";
-    cout << "Digunakan pada Room:\n";
-
-    Relation* rel = headRelation;
-    bool ada = false;
-    while (rel != nullptr) {
-        if (rel->puzzle == target) {
-            ada = true;
-            cout << " - [" << rel->room->idRoom << "] " << rel->room->namaRoom
-                 << " (Tema: " << rel->room->tema << ", Batas: " << rel->room->batasWaktu << " menit)\n";
-            cout << "   Urutan: " << rel->urutanPuzzle
-                 << " | Estimasi: " << rel->estimasiWaktu << " menit"
-                 << " | Petunjuk: " << rel->petunjuk << "\n";
-        }
-        rel = rel->next;
-    }
-
-    if (!ada) {
-        cout << " (Puzzle ini belum digunakan di Room mana pun)\n";
-    }
-}
-
-// OPERASI LIST RELASI - PIC: Bersama
-
-void createListRelation() {
-    headRelation = nullptr;
-}
-
-// i. Find Relasi
-bool findRelation(const string& idRoom, const string& idPuzzle) {
-    Relation* bantu = headRelation;
-    while (bantu != nullptr) {
-        if (bantu->room->idRoom == idRoom && bantu->puzzle->idPuzzle == idPuzzle) {
-            return true;
-        }
-        bantu = bantu->next;
-    }
-    return false;
-}
-
 // c. Insert Relasi
 void insertRelation() {
     string idRoom, idPuzzle;
@@ -412,7 +146,106 @@ void insertRelation() {
 
     cout << "\nRelasi berhasil ditambahkan!\n";
 }
+// d. Delete Data Room beserta seluruh relasinya
+void deleteParent() {
+    string idRoom;
+    cout << "\n=== HAPUS DATA ROOM ===\n";
+    cout << "Masukkan ID Room yang akan dihapus: ";
+    cin >> idRoom;
 
+    Parent* curr = headParent;
+    Parent* prev = nullptr;
+
+    while (curr != nullptr && curr->idRoom != idRoom) {
+        prev = curr;
+        curr = curr->next;
+    }
+
+    if (curr == nullptr) {
+        cout << "Room dengan ID " << idRoom << " tidak ditemukan.\n";
+        return;
+    }
+
+    // Hapus semua relasi yang terhubung dengan Room ini
+    Relation* relCurr = headRelation;
+    Relation* relPrev = nullptr;
+    while (relCurr != nullptr) {
+        if (relCurr->room == curr) {
+            Relation* hapusRel = relCurr;
+            if (relPrev == nullptr) {
+                headRelation = relCurr->next;
+                relCurr = headRelation;
+            } else {
+                relPrev->next = relCurr->next;
+                relCurr = relPrev->next;
+            }
+            delete hapusRel;
+        } else {
+            relPrev = relCurr;
+            relCurr = relCurr->next;
+        }
+    }
+
+    // Hapus node Room dari List Parent
+    if (prev == nullptr) {
+        headParent = curr->next;
+    } else {
+        prev->next = curr->next;
+    }
+    delete curr;
+
+    cout << "Data Room beserta seluruh relasinya berhasil dihapus!\n";
+}
+// e. Delete Data Puzzle beserta seluruh relasinya
+void deleteChild() {
+    string idPuzzle;
+    cout << "\n=== HAPUS DATA PUZZLE ===\n";
+    cout << "Masukkan ID Puzzle yang akan dihapus: ";
+    cin >> idPuzzle;
+
+    Child* curr = headChild;
+    Child* prev = nullptr;
+
+    while (curr != nullptr && curr->idPuzzle != idPuzzle) {
+        prev = curr;
+        curr = curr->next;
+    }
+
+    if (curr == nullptr) {
+        cout << "Puzzle dengan ID " << idPuzzle << " tidak ditemukan.\n";
+        return;
+    }
+
+    // Hapus semua relasi yang terhubung dengan Puzzle ini
+    Relation* relCurr = headRelation;
+    Relation* relPrev = nullptr;
+    while (relCurr != nullptr) {
+        if (relCurr->puzzle == curr) {
+            Relation* hapusRel = relCurr;
+            if (relPrev == nullptr) {
+                headRelation = relCurr->next;
+                relCurr = headRelation;
+            } else {
+                relPrev->next = relCurr->next;
+                relCurr = relPrev->next;
+            }
+            delete hapusRel;
+        } else {
+            relPrev = relCurr;
+            relCurr = relCurr->next;
+        }
+    }
+
+    // Hapus node Puzzle dari List Child
+    if (prev == nullptr) {
+        headChild = curr->next;
+    } else {
+        prev->next = curr->next;
+    }
+    delete curr;
+
+    cout << "Data Puzzle beserta seluruh relasinya berhasil dihapus!\n";
+}
 // f. Delete Relasi
 void deleteRelation() {
     string idRoom, idPuzzle;
@@ -444,7 +277,161 @@ void deleteRelation() {
 
     cout << "Relasi berhasil dihapus!\n";
 }
+// g. Find Data Parent (berdasarkan ID atau Nama Room)
+Parent* findParent(const string& key) {
+    Parent* bantu = headParent;
+    while (bantu != nullptr) {
+        if (bantu->idRoom == key || bantu->namaRoom == key) {
+            return bantu;
+        }
+        bantu = bantu->next;
+    }
+    return nullptr;
+}
+// h. Find Data Child (berdasarkan ID atau Nama Puzzle)
+Child* findChild(const string& key) {
+    Child* bantu = headChild;
+    while (bantu != nullptr) {
+        if (bantu->idPuzzle == key || bantu->namaPuzzle == key) {
+            return bantu;
+        }
+        bantu = bantu->next;
+    }
+    return nullptr;
+}
+// i. Find Relasi
+bool findRelation(const string& idRoom, const string& idPuzzle) {
+    Relation* bantu = headRelation;
+    while (bantu != nullptr) {
+        if (bantu->room->idRoom == idRoom && bantu->puzzle->idPuzzle == idPuzzle) {
+            return true;
+        }
+        bantu = bantu->next;
+    }
+    return false;
+}
+// j. Show All Data Parent
+void showAllParent() {
+    Parent* bantu = headParent;
 
+    cout << "\n========== DAFTAR ROOM ==========\n";
+    if (bantu == nullptr) {
+        cout << "Belum ada data Room.\n";
+        return;
+    }
+
+    while (bantu != nullptr) {
+        cout << "\nID Room       : " << bantu->idRoom;
+        cout << "\nNama Room     : " << bantu->namaRoom;
+        cout << "\nTema          : " << bantu->tema;
+        cout << "\nBatas Waktu   : " << bantu->batasWaktu << " menit\n";
+        cout << "--------------------------------\n";
+        bantu = bantu->next;
+    }
+}
+// k. Show All Data Child
+void showAllChild() {
+    Child* bantu = headChild;
+
+    cout << "\n========== DAFTAR PUZZLE ==========\n";
+    if (bantu == nullptr) {
+        cout << "Belum ada data Puzzle.\n";
+        return;
+    }
+
+    while (bantu != nullptr) {
+        cout << "\nID Puzzle         : " << bantu->idPuzzle;
+        cout << "\nNama Puzzle       : " << bantu->namaPuzzle;
+        cout << "\nJenis Puzzle      : " << bantu->jenisPuzzle;
+        cout << "\nTingkat Kesulitan : " << bantu->tingkatKesulitan << "/5\n";
+        cout << "-----------------------------------\n";
+        bantu = bantu->next;
+    }
+}
+// l. Show Child dari Parent Tertentu
+void showChildFromParent() {
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    string key;
+    cout << "\n=== TAMPILKAN PUZZLE PADA ROOM TERTENTU ===\n";
+    cout << "Masukkan ID atau Nama Room: ";
+    getline(cin, key);
+
+    Parent* target = findParent(key);
+    if (target == nullptr) {
+        cout << "Room tidak ditemukan.\n";
+        return;
+    }
+
+    cout << "\nRoom: " << target->namaRoom << " (" << target->idRoom << ")\n";
+    cout << "Daftar Puzzle:\n";
+
+    Relation* rel = headRelation;
+    bool ada = false;
+    while (rel != nullptr) {
+        if (rel->room == target) {
+            ada = true;
+            cout << " - [" << rel->puzzle->idPuzzle << "] " << rel->puzzle->namaPuzzle
+                 << " (" << rel->puzzle->jenisPuzzle << ", Kesulitan: " << rel->puzzle->tingkatKesulitan << "/5)\n";
+            cout << "   Urutan: " << rel->urutanPuzzle
+                 << " | Estimasi: " << rel->estimasiWaktu << " menit"
+                 << " | Petunjuk: " << rel->petunjuk << "\n";
+        }
+        rel = rel->next;
+    }
+
+    if (!ada) {
+        cout << " (Belum ada Puzzle yang terhubung dengan Room ini)\n";
+    }
+}
+
+// ==========================================
+// OPERASI LIST CHILD (PUZZLE) - PIC: Dhea
+// ==========================================
+
+void createListChild() {
+    headChild = nullptr;
+}
+// m. Show Parent dari Child Tertentu
+void showParentFromChild() {
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    string key;
+    cout << "\n=== TAMPILKAN ROOM YANG MENGGUNAKAN PUZZLE TERTENTU ===\n";
+    cout << "Masukkan ID atau Nama Puzzle: ";
+    getline(cin, key);
+
+    Child* target = findChild(key);
+    if (target == nullptr) {
+        cout << "Puzzle tidak ditemukan.\n";
+        return;
+    }
+
+    cout << "\nPuzzle: " << target->namaPuzzle << " (" << target->idPuzzle << ")\n";
+    cout << "Digunakan pada Room:\n";
+
+    Relation* rel = headRelation;
+    bool ada = false;
+    while (rel != nullptr) {
+        if (rel->puzzle == target) {
+            ada = true;
+            cout << " - [" << rel->room->idRoom << "] " << rel->room->namaRoom
+                 << " (Tema: " << rel->room->tema << ", Batas: " << rel->room->batasWaktu << " menit)\n";
+            cout << "   Urutan: " << rel->urutanPuzzle
+                 << " | Estimasi: " << rel->estimasiWaktu << " menit"
+                 << " | Petunjuk: " << rel->petunjuk << "\n";
+        }
+        rel = rel->next;
+    }
+
+    if (!ada) {
+        cout << " (Puzzle ini belum digunakan di Room mana pun)\n";
+    }
+}
+
+// OPERASI LIST RELASI
+
+void createListRelation() {
+    headRelation = nullptr;
+}
 // n. Show Setiap Parent beserta Child dan Info Relasinya
 void showAllParentWithChild() {
     cout << "\n====== SEMUA ROOM BESERTA PUZZLE & RELASINYA ======\n";
