@@ -9,7 +9,7 @@ Parent* headParent = nullptr;
 Child* headChild = nullptr;
 Relation* headRelation = nullptr;
 
-// OPERASI LIST PARENT (ROOM) 
+// OPERASI LIST PARENT (ROOM)
 
 void createListParent() {
     headParent = nullptr;
@@ -498,6 +498,130 @@ void showAllChildWithParent() {
     }
 }
 
+// ==========================================
+// OPERASI COUNT / STATISTIK (TAMBAHAN 100%)
+// ==========================================
+
+// p. Count Jumlah Child dari Parent Tertentu - PIC: Az-zahra
+int countChildFromParent() {
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    string key;
+    cout << "\n=== HITUNG JUMLAH PUZZLE PADA ROOM ===\n";
+    cout << "Masukkan ID atau Nama Room: ";
+    getline(cin, key);
+
+    Parent* target = findParent(key);
+    if (target == nullptr) {
+        cout << "Room tidak ditemukan.\n";
+        return -1;
+    }
+
+    int jumlah = 0;
+    Relation* rel = headRelation;
+    while (rel != nullptr) {
+        if (rel->room == target) {
+            jumlah++;
+        }
+        rel = rel->next;
+    }
+
+    cout << "Jumlah Puzzle pada Room " << target->namaRoom
+         << " (" << target->idRoom << "): " << jumlah << "\n";
+    return jumlah;
+}
+
+// q. Count Jumlah Parent dari Child Tertentu - PIC: Dhea
+int countParentFromChild() {
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    string key;
+    cout << "\n=== HITUNG JUMLAH ROOM UNTUK PUZZLE ===\n";
+    cout << "Masukkan ID atau Nama Puzzle: ";
+    getline(cin, key);
+
+    Child* target = findChild(key);
+    if (target == nullptr) {
+        cout << "Puzzle tidak ditemukan.\n";
+        return -1;
+    }
+
+    int jumlah = 0;
+    Relation* rel = headRelation;
+    while (rel != nullptr) {
+        if (rel->puzzle == target) {
+            jumlah++;
+        }
+        rel = rel->next;
+    }
+
+    cout << "Jumlah Room yang menggunakan Puzzle " << target->namaPuzzle
+         << " (" << target->idPuzzle << "): " << jumlah << "\n";
+    return jumlah;
+}
+
+// r. Count Child yang Tidak Memiliki Parent - PIC: Dhea
+int countChildWithoutParent() {
+    cout << "\n=== HITUNG PUZZLE TANPA ROOM ===\n";
+    if (headChild == nullptr) {
+        cout << "Belum ada data Puzzle.\n";
+        return 0;
+    }
+
+    int jumlah = 0;
+    Child* c = headChild;
+    while (c != nullptr) {
+        bool punyaParent = false;
+        Relation* rel = headRelation;
+        while (rel != nullptr) {
+            if (rel->puzzle == c) {
+                punyaParent = true;
+                break;
+            }
+            rel = rel->next;
+        }
+
+        if (!punyaParent) {
+            jumlah++;
+            cout << " - [" << c->idPuzzle << "] " << c->namaPuzzle << "\n";
+        }
+        c = c->next;
+    }
+
+    cout << "Total Puzzle yang belum terhubung dengan Room mana pun: " << jumlah << "\n";
+    return jumlah;
+}
+
+// s. Count Parent yang Tidak Memiliki Child - PIC: Az-zahra
+int countParentWithoutChild() {
+    cout << "\n=== HITUNG ROOM TANPA PUZZLE ===\n";
+    if (headParent == nullptr) {
+        cout << "Belum ada data Room.\n";
+        return 0;
+    }
+
+    int jumlah = 0;
+    Parent* p = headParent;
+    while (p != nullptr) {
+        bool punyaChild = false;
+        Relation* rel = headRelation;
+        while (rel != nullptr) {
+            if (rel->room == p) {
+                punyaChild = true;
+                break;
+            }
+            rel = rel->next;
+        }
+
+        if (!punyaChild) {
+            jumlah++;
+            cout << " - [" << p->idRoom << "] " << p->namaRoom << "\n";
+        }
+        p = p->next;
+    }
+
+    cout << "Total Room yang belum memiliki Puzzle: " << jumlah << "\n";
+    return jumlah;
+}
+
 // t. Edit Relasi (mengganti Child dari Parent tertentu / mengganti Parent dari Child tertentu)
 void editRelation() {
     int mode;
@@ -605,5 +729,3 @@ void editRelation() {
         cout << "Pilihan mode tidak valid.\n";
     }
 }
-
-// Catatan: 4 fungsi Count (p, q, r, s) akan diimplementasikan pada Progres 3 (20% akhir).
