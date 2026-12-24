@@ -13,7 +13,7 @@ int main() {
 
     do {
         cout << "\n=============================================\n";
-        cout << "  SISTEM PENGELOLAAN ESCAPE ROOM (PROGRES 2) \n";
+        cout << "  SISTEM PENGELOLAAN ESCAPE ROOM (FINAL 100%)\n";
         cout << "=============================================\n";
         cout << "--- DATA ROOM (PARENT) ---\n";
         cout << " 1. Tambah Room\n";
@@ -34,6 +34,11 @@ int main() {
         cout << "14. Tampilkan Semua Room beserta Puzzle-nya\n";
         cout << "15. Tampilkan Semua Puzzle beserta Room-nya\n";
         cout << "16. Edit Relasi\n";
+        cout << "--- STATISTIK / HITUNG DATA ---\n";
+        cout << "17. Hitung Jumlah Puzzle pada Room Tertentu\n";
+        cout << "18. Hitung Jumlah Room pada Puzzle Tertentu\n";
+        cout << "19. Hitung Puzzle Tanpa Room\n";
+        cout << "20. Hitung Room Tanpa Puzzle\n";
         cout << " 0. Keluar\n";
         cout << "---------------------------------------------\n";
         cout << "Pilihan: ";
@@ -126,6 +131,18 @@ int main() {
             case 16:
                 editRelation();
                 break;
+            case 17:
+                countChildFromParent();
+                break;
+            case 18:
+                countParentFromChild();
+                break;
+            case 19:
+                countChildWithoutParent();
+                break;
+            case 20:
+                countParentWithoutChild();
+                break;
             case 0:
                 cout << "Program selesai.\n";
                 break;
@@ -136,7 +153,3 @@ int main() {
 
     return 0;
 }
-
-
-
-
